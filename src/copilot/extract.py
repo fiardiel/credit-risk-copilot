@@ -14,10 +14,16 @@ Fields:
 - mentions_other_debt: true if the writer mentions debts they already have: credit cards, other loans, bills owed.
 - loan_reason: the main reason for the loan, in their own words. One of: debt_consolidation, credit_card, home,
   business, medical, education, car, major_purchase, other.
+  credit_card = paying off only credit cards; debt_consolidation = combining several kinds of debt
+  (for example credit cards and student loans).
 - financial_stress: 0 = no sign of money trouble; 1 = some strain (tight budget, high interest);
   2 = clear trouble (job loss, missed payments, collections, emergency).
-- plan_specificity: 0 = vague ("need some cash"); 1 = says what it is for;
-  2 = clear plan with details (which debts, amounts, rates, timeline).
+- plan_specificity:
+  0 = no clear purpose (nonsense, or only "need some cash");
+  1 = says what the money is for, but gives no number about the money or the plan;
+  2 = says what it is for and gives at least one number about the money or the plan: an amount, interest rate,
+      monthly payment, date or timeline, or how many debts. Numbers written as words count ("three cards").
+      Numbers about other things (for example years at their job) do not count.
 - employment_mentioned: true if they mention their job, employer, or how long they have worked there.
 - income_change_mentioned: true if they mention income going up or down (raise, new job, lost hours, job loss).
 
