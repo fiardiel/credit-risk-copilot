@@ -1,0 +1,29 @@
+[project]
+name = "copilot"
+version = "0.1.0"
+description = "Credit-decision copilot: XGBoost default model, Claude-read borrower text, SHAP explanations"
+readme = "README.md"
+authors = [
+    { name = "Rafi Ardiel Erinaldi", email = "111227477+fiardiel@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.21.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+    "shap>=0.54.1",
+    "xgboost>=3.4.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
