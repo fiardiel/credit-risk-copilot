@@ -16,8 +16,10 @@ Fields:
   business, medical, education, car, major_purchase, other.
   credit_card = paying off only credit cards; debt_consolidation = combining several kinds of debt
   (for example credit cards and student loans).
-- financial_stress: 0 = no sign of money trouble; 1 = some strain (tight budget, high interest);
-  2 = clear trouble (job loss, missed payments, collections, emergency).
+- financial_stress:
+  0 = no sign of difficulty. Wanting a lower rate, one simpler payment, or to save money is 0 on its own;
+  1 = the writer says they are struggling: money is tight, they cannot make progress, debt feels overwhelming;
+  2 = clear trouble: job loss, missed or late payments, collections, an emergency.
 - plan_specificity:
   0 = no clear purpose (nonsense, or only "need some cash");
   1 = says what the money is for, but gives no number about the money or the plan;
