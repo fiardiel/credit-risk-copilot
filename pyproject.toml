@@ -16,6 +16,7 @@ dependencies = [
     "scikit-learn>=1.10.0",
     "sentence-transformers>=6.3.0",
     "shap>=0.54.1",
+    "tabulate>=0.10.0",
     "xgboost>=3.4.1",
 ]
 
