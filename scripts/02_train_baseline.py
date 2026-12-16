@@ -6,6 +6,7 @@ Usage: uv run python scripts/02_train_baseline.py
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from copilot.data import time_split, to_numeric_features
@@ -36,6 +37,13 @@ calib = (pd.DataFrame({"predicted": p, "actual": test["default"].to_numpy()})
          .groupby("group", observed=True).agg(n=("actual", "size"), mean_predicted=("predicted", "mean"),
                                               actual_default_rate=("actual", "mean")))
 
+# Catch rate: reject the riskiest X% of 2013 applicants; what share of all defaulters does that catch?
+y = test["default"].to_numpy()
+caught = np.cumsum(y[np.argsort(-p)]) / y.sum()
+shares = [10, 20, 30, 50]
+catch = pd.DataFrame({"% rejected (riskiest first)": shares,
+                      "% of defaulters caught": [100 * caught[int(s / 100 * len(p)) - 1] for s in shares]})
+
 section = f"""## Model A (numbers only)
 
 Trained on {len(train):,} loans (2007-2012), {X_train.shape[1]} input columns. Settings: `XGB_PARAMS` in
@@ -46,7 +54,14 @@ Trained on {len(train):,} loans (2007-2012), {X_train.shape[1]} input columns. S
 ### Calibration (all 2013 loans, 10 equal groups by predicted risk)
 
 {calib.assign(n=calib["n"].map("{:,}".format)).to_markdown(floatfmt=".3f")}
+
+### Catch rate (all 2013 loans)
+
+Reject the riskiest X% of applicants by predicted risk: what share of all defaulters does that catch? Rejecting at
+random catches X%.
+
+{catch.to_markdown(index=False, floatfmt=(".0f", ".1f"))}
 """
 before = REPORT.read_text().split("\n## Model A")[0].replace("Model A metrics: added in Task 2.\n", "").rstrip()
 REPORT.write_text(before + "\n\n" + section)
-print(metrics.round(4).to_string(), "\n\n", calib.round(3).to_string())
+print(metrics.round(4).to_string(), "\n\n", calib.round(3).to_string(), "\n\n", catch.round(1).to_string(index=False))

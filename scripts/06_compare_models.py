@@ -95,6 +95,7 @@ nog_diff = pd.DataFrame({"B - A without grade": gain_row(nog["A without grade"][
 pd.DataFrame({"default": y_test, "A": a, "B": b, "C": c, "A_no_grade": nog["A without grade"][0],
               "B_no_grade": nog["B without grade"][0]}, index=test.index).to_parquet(PROCESSED / "predictions_test.parquet")
 models["B: + Claude's 6 fields"].save_model(PROCESSED / "model_b.json")
+models["A: numbers only"].save_model(PROCESSED / "model_a_task6.json")  # A on the same 14,197 loans, for SHAP ranks
 X_b.loc[test.index].to_parquet(PROCESSED / "features_b_test.parquet")
 
 # Default rate by Claude's field values, on the training loans (descriptive; no model involved).

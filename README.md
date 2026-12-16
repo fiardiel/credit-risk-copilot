@@ -69,15 +69,15 @@ the results: text helps only if the whole middle-95% range of the AUC gain is ab
 | B − A | +0.0004 | −0.0032 to +0.0042 | 58% |
 | C − A | −0.0009 | −0.0080 to +0.0062 | 40% |
 
-**Finding: the text is not shown to help.** What borrowers write does carry risk signal, but it is not new: Lending
-Club's grade and loan purpose already hold it.
+**Finding: the text is not shown to help.** What borrowers write does carry risk signal, but it seems not to be new:
+the likely reason is that Lending Club's grade and loan purpose already hold it (suggestive, not proven).
 
 - Signal is there: notes Claude rated as high financial stress defaulted 25.8% of the time (15.7% for no stress);
   business loans 29.4%, car and major-purchase loans about 9% (training loans).
 - Without the grade columns, B gains +0.0037 and wins 95% of redraws, but the range still starts just below 0
   (−0.0007): closer, still not shown.
-- Model B leans on Claude's `credit_card` reason and in turn mostly stops using Lending Club's own
-  `purpose=credit_card` column: a swap, not an addition ([`notebooks/04_results.ipynb`](notebooks/04_results.ipynb)).
+- Model B leans on Claude's `credit_card` reason and in turn leans less on Lending Club's own
+  `purpose=credit_card` column: partly a swap, not an addition ([`notebooks/04_results.ipynb`](notebooks/04_results.ipynb)).
 - More data beats text: Model A trained on all 95,902 training loans scores 0.6916 on the same 10,803 test loans.
 
 So in this project Claude's job is explaining decisions, not predicting them. Full numbers:

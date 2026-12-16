@@ -41,3 +41,15 @@ Trained on 95,902 loans (2007-2012), 42 input columns. Settings: `XGB_PARAMS` in
 |       8 | 13,480 |            0.227 |                 0.212 |
 |       9 | 13,480 |            0.275 |                 0.254 |
 |      10 | 13,481 |            0.383 |                 0.339 |
+
+### Catch rate (all 2013 loans)
+
+Reject the riskiest X% of applicants by predicted risk: what share of all defaulters does that catch? Rejecting at
+random catches X%.
+
+|   % rejected (riskiest first) |   % of defaulters caught |
+|------------------------------:|-------------------------:|
+|                            10 |                     21.7 |
+|                            20 |                     38.1 |
+|                            30 |                     51.6 |
+|                            50 |                     72.7 |
