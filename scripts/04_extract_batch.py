@@ -3,7 +3,7 @@
 uv run python scripts/04_extract_batch.py                 # count notes, measure tokens, print cost. Sends nothing.
 uv run python scripts/04_extract_batch.py --sample 25000  # same, for a sample spread evenly across years
 uv run python scripts/04_extract_batch.py --yes [--sample N]  # actually submit (spends money)
-uv run python scripts/04_extract_batch.py --collect       # fetch results -> text_signals_v1.parquet
+uv run python scripts/04_extract_batch.py --collect       # fetch results -> text_signals_<prompt version>.parquet
 """
 
 import argparse
