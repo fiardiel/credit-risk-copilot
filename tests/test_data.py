@@ -26,6 +26,12 @@ def test_clean_desc_strips_prefix_and_html():
     assert clean_desc(raw) == "I want to pay off 3 cards. Thanks & regards"
 
 
+def test_clean_desc_strips_numbered_stamps():
+    raw = "569590 added on 11/06/09 > We married in June. 569590 added on 11/07/09 > She works part time."
+    assert clean_desc(raw) == "We married in June. She works part time."
+    assert clean_desc("No late payments to date 541235 added on 10/14/09") == "No late payments to date"
+
+
 def test_clean_desc_empty_cases():
     for raw in [None, float("nan"), "   ", "Borrower added on 12/01/11 >  <br>"]:
         assert clean_desc(raw) == ""

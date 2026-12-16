@@ -43,12 +43,12 @@ def make_target(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def clean_desc(text) -> str:
-    """Borrower note without 'Borrower added on ... >' prefixes, HTML or extra spaces."""
+    """Borrower note without 'Borrower added on ... >' / '569590 added on ... >' stamps, HTML or extra spaces."""
     if not isinstance(text, str):
         return ""
     text = html.unescape(text)
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"Borrower added on \d{2}/\d{2}/\d{2}\s*>", " ", text)
+    text = re.sub(r"(Borrower|\d+) added on \d{2}/\d{2}/\d{2}\s*>?", " ", text)  # the number looks like a member id
     return re.sub(r"\s+", " ", text).strip()
 
 
